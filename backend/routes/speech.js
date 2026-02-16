@@ -34,7 +34,14 @@ router.post("/speech-to-text", upload.single("audio"), async (req, res) => {
     return res.json({ text: transcription.text });
   } catch (err) {
     console.log("Whisper ERROR FULL:", err);
-    return res.status(500).json({ error: err.message });
+      console.log("Error Code:", err.code);
+      console.log("Error Status:", err.status);
+      console.log("Error Type:", err.type);
+    return res.status(500).json({ 
+      error: err.message, 
+      code: err.code, 
+      status: err.status 
+    });
   }
 });
 
